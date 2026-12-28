@@ -10,8 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ahanti05.github.io/Portfolio/">
 <link rel="canonical" href="https://ahanti05.github.io/Portfolio/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23135e52'/><text x='16' y='22' font-family='sans-serif' font-size='17' font-weight='700' text-anchor='middle' fill='white'>A</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23101b2b'/><text x='16' y='22' font-family='sans-serif' font-size='17' font-weight='700' text-anchor='middle' fill='white'>A</text></svg>">
 <link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -27,69 +28,91 @@
 <main id="top">
   <section class="wrap hero">
     <h1>I build AI projects and measure how well they work.</h1>
-    <p>I'm a final-year Computer Science student in Sangli, India, graduating in June 2027. I work in Python and JavaScript, and I'm looking for a software or AI internship.</p>
-    <p class="actions">
-      <a class="btn" href="https://github.com/Ahanti05">GitHub</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/ahanti-kadam-834b892b0">LinkedIn</a>
-    </p>
+    <div class="intro">
+      <p>I'm a final-year Computer Science student in Sangli, India, graduating in June 2027. I'm looking for a software or AI internship.</p>
+      <p class="links"><a class="btn" href="https://www.linkedin.com/in/ahanti-kadam-834b892b0">Message me on LinkedIn</a> <a href="https://github.com/Ahanti05">GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="wrap game" aria-labelledby="game-title" hidden>
+    <div class="game-head">
+      <h2 id="game-title">Can you protect the database?</h2>
+      <p id="status" role="status">Pick a server to patch. Then the attacker moves.</p>
+      <button type="button" id="reset">Start again</button>
+    </div>
+    <div id="board"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
   </section>
 
   <section class="wrap" id="work">
     <h2>Projects</h2>
 
     <article class="project">
-      <div>
+      <div class="about">
         <h3>VulnPrio AI</h3>
-        <p class="stack">Python, scikit-learn, NetworkX, FastAPI, Streamlit</p>
-      </div>
-      <div>
         <p>Tells a security team which vulnerability to fix first. It combines an exploit-prediction model with a graph of how an attacker could move through the network.</p>
-        <table>
-          <caption>Tested on 18,544 unseen CVEs from 2021</caption>
-          <thead><tr><th scope="col">Metric</th><th scope="col">My model</th><th scope="col">CVSS only</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">ROC-AUC</th><td>0.841</td><td>0.719</td></tr>
-            <tr><th scope="row">Precision@100</th><td>18%</td><td>4%</td></tr>
-          </tbody>
-        </table>
+        <p class="stack">Python, scikit-learn, NetworkX, FastAPI, Streamlit</p>
         <p class="links"><a href="https://vulnprio-dashboard.onrender.com">Try VulnPrio AI</a> <a href="https://github.com/Ahanti05/vulnprio-ai">VulnPrio AI code</a></p>
-        <p class="note">The free server sleeps when unused, so the first load can take about a minute.</p>
+        <p class="note">Free server: the first load can take a minute.</p>
       </div>
+      <figure class="demo">
+        <figcaption>Of the 100 bugs ranked most dangerous, how many were really exploited?</figcaption>
+        <div class="dots" data-hits="18"><b>18</b> <span>with my model</span></div>
+        <div class="dots" data-hits="4"><b>4</b> <span>with CVSS scores alone</span></div>
+        <p class="note">Tested on 18,544 unseen CVEs from 2021. ROC-AUC 0.841, against 0.719 for CVSS.</p>
+      </figure>
     </article>
 
     <article class="project">
-      <div>
+      <div class="about">
         <h3>Resume Matcher</h3>
+        <p>Compares a PDF resume with a job description and shows exactly how the score was calculated. It reminds you to add only the skills you really have.</p>
         <p class="stack">React, FastAPI, sentence-transformers</p>
-      </div>
-      <div>
-        <p>Compares a PDF resume with a job description and shows exactly how the score was calculated. It lists missing skills and reminds you to add only the ones you really have.</p>
         <p class="links"><a href="https://resume-matcher-beta-six.vercel.app">Try Resume Matcher</a> <a href="https://github.com/Ahanti05/resume-matcher">Resume Matcher code</a></p>
-        <p class="note">The free server sleeps when unused, so the first request can take about a minute.</p>
+        <p class="note">Free server: the first request can take a minute.</p>
       </div>
+      <form class="demo" id="resume">
+        <fieldset><legend>The job asks for these skills. Tick the ones on your resume.</legend>
+          <div class="chips">
+            <label><input type="checkbox" checked> Python</label><label><input type="checkbox" checked> React</label><label><input type="checkbox"> SQL</label><label><input type="checkbox" checked> Git</label><label><input type="checkbox"> Docker</label>
+          </div>
+        </fieldset>
+        <output></output>
+        <p class="note">Keywords are 60% of the real score. The other 40% compares meaning.</p>
+      </form>
     </article>
 
     <article class="project">
-      <div>
+      <div class="about">
         <h3>FindIt</h3>
+        <p>A campus lost-and-found platform, built in a team of three. It matches photos of lost and found items, lets both people chat privately, and confirms each handover with a one-time code.</p>
         <p class="stack">React, Node.js, MongoDB, YOLOv8, CLIP</p>
-        <p class="stack">Team of three</p>
-      </div>
-      <div>
-        <p>A campus lost-and-found platform. It matches photos of lost and found items, lets both people chat privately, and confirms each handover with a one-time code.</p>
         <p class="links"><a href="https://github.com/Ahanti05/FindIt">FindIt code</a></p>
       </div>
+      <form class="demo" id="findit">
+        <fieldset><legend>Someone lost a bag. Is this found one a match?</legend>
+          <label class="range">How alike the photos look <input type="range" min="0" max="100" value="55"></label>
+          <div class="chips">
+            <label><input type="checkbox" value=".2" checked> Same category</label><label><input type="checkbox" value=".1"> Same building</label><label><input type="checkbox" value=".1" checked> Same day</label>
+          </div>
+        </fieldset>
+        <output></output>
+        <p class="note">A simplified version of FindIt's real matching formula.</p>
+      </form>
     </article>
 
     <article class="project">
-      <div>
+      <div class="about">
         <h3>Crowd Danger Prediction</h3>
-        <p class="stack">Python, YOLOv8, OpenCV, DeepSORT</p>
-      </div>
-      <div>
         <p>Counts and tracks people in drone video, draws a density heatmap, and raises an alert when a crowd becomes dangerous.</p>
+        <p class="stack">Python, YOLOv8, OpenCV, DeepSORT</p>
         <p class="links"><a href="https://github.com/Ahanti05/Crowd-Danger-Prediction-System">Crowd Danger Prediction code and demo video</a></p>
       </div>
+      <form class="demo" id="crowd">
+        <canvas width="560" height="260" role="img" aria-label="Moving dots that turn red where the crowd is dense"></canvas>
+        <label class="range">People in view <input type="range" min="10" max="160" value="60"></label>
+        <output></output>
+        <p class="note">An illustration of the idea, not the project's own output.</p>
+      </form>
     </article>
   </section>
 

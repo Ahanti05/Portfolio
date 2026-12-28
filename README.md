@@ -4,7 +4,7 @@ My personal site: AI, security and full-stack projects, with results and links.
 
 **Live:** https://ahanti05.github.io/Portfolio/
 
-Built with plain HTML and CSS (`index.html`, `site.css`), so it loads fast and needs no build step. It supports light and dark mode, small screens and keyboard navigation.
+Play the network defence game, then try a small demo of each project. Built with plain HTML, CSS and JavaScript (`index.html`, `site.css`, `site.js`), so it needs no build step. It works on small screens, with a keyboard, and with reduced motion.
 
 The `src/` folder holds an earlier React version that is no longer used by the live site.
 

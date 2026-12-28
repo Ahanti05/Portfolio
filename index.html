@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahanti Kadam | AI and Full-Stack Developer</title>
+<meta name="description" content="Ahanti Kadam, final-year Computer Science student. Projects in applied AI, security and full-stack web development.">
+<meta property="og:title" content="Ahanti Kadam | AI and Full-Stack Developer">
+<meta property="og:description" content="Projects in applied AI, security and full-stack web development.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahanti05.github.io/Portfolio/">
+<link rel="canonical" href="https://ahanti05.github.io/Portfolio/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23135e52'/><text x='16' y='22' font-family='sans-serif' font-size='17' font-weight='700' text-anchor='middle' fill='white'>A</text></svg>">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="wrap top">
+  <a class="name" href="#top">Ahanti Kadam</a>
+  <nav aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <h1>I build AI projects and measure how well they work.</h1>
+    <p>I'm a final-year Computer Science student in Sangli, India, graduating in June 2027. I work in Python and JavaScript, and I'm looking for a software or AI internship.</p>
+    <p class="actions">
+      <a class="btn" href="https://github.com/Ahanti05">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ahanti-kadam-834b892b0">LinkedIn</a>
+    </p>
+  </section>
+
+  <section class="wrap" id="work">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <div>
+        <h3>VulnPrio AI</h3>
+        <p class="stack">Python, scikit-learn, NetworkX, FastAPI, Streamlit</p>
+      </div>
+      <div>
+        <p>Tells a security team which vulnerability to fix first. It combines an exploit-prediction model with a graph of how an attacker could move through the network.</p>
+        <table>
+          <caption>Tested on 18,544 unseen CVEs from 2021</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col">My model</th><th scope="col">CVSS only</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ROC-AUC</th><td>0.841</td><td>0.719</td></tr>
+            <tr><th scope="row">Precision@100</th><td>18%</td><td>4%</td></tr>
+          </tbody>
+        </table>
+        <p class="links"><a href="https://github.com/Ahanti05/vulnprio-ai">VulnPrio AI code</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Resume Matcher</h3>
+        <p class="stack">React, FastAPI, sentence-transformers</p>
+      </div>
+      <div>
+        <p>Compares a PDF resume with a job description and shows exactly how the score was calculated. It lists missing skills and reminds you to add only the ones you really have.</p>
+        <p class="links"><a href="https://resume-matcher-beta-six.vercel.app">Try Resume Matcher</a> <a href="https://github.com/Ahanti05/resume-matcher">Resume Matcher code</a></p>
+        <p class="note">The free server sleeps when unused, so the first request can take about a minute.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>FindIt</h3>
+        <p class="stack">React, Node.js, MongoDB, YOLOv8, CLIP</p>
+        <p class="stack">Team of three</p>
+      </div>
+      <div>
+        <p>A campus lost-and-found platform. It matches photos of lost and found items, lets both people chat privately, and confirms each handover with a one-time code.</p>
+        <p class="links"><a href="https://github.com/Ahanti05/FindIt">FindIt code</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Crowd Danger Prediction</h3>
+        <p class="stack">Python, YOLOv8, OpenCV, DeepSORT</p>
+      </div>
+      <div>
+        <p>Counts and tracks people in drone video, draws a density heatmap, and raises an alert when a crowd becomes dangerous.</p>
+        <p class="links"><a href="https://github.com/Ahanti05/Crowd-Danger-Prediction-System">Crowd Danger Prediction code and demo video</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap" id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <dt>Languages</dt><dd>Python, JavaScript, Java</dd>
+      <dt>AI and data</dt><dd>scikit-learn, YOLOv8, CLIP, OpenCV, pandas</dd>
+      <dt>Web</dt><dd>React, Node.js, Express, FastAPI, Tailwind CSS</dd>
+      <dt>Data and delivery</dt><dd>MongoDB, SQLite, Docker, Git, automated tests</dd>
+    </dl>
+  </section>
+
+  <section class="wrap" id="contact">
+    <h2>Contact</h2>
+    <p>The quickest way to reach me is a message on <a href="https://www.linkedin.com/in/ahanti-kadam-834b892b0">LinkedIn</a>.</p>
+  </section>
+</main>
+</body>
+</html>

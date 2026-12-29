@@ -83,7 +83,32 @@
     return out;
   }
 
-  const shapes = { interface: interfaceShape, api: apiShape, database: databaseShape, model: modelShape, hello: () => textShape("HELLO", 46) };
+  /* A robot made of hollow boxes. Each box is its front, sides, top and bottom. */
+  function robotShape() {
+    const out = [], quarter = Math.PI / 2;
+    const box = (cx, cy, w, h, d, light) => {
+      const x0 = cx - (w - 1) / 2, y0 = cy - (h - 1) / 2, z0 = -(d - 1) / 2;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) out.push(cell(x0 + x, y0 + y, light(x, y), (d / 2) * CELL));
+        for (let z = 0; z < d; z++) for (const side of [-1, 1]) out.push([(cx + side * w / 2) * CELL, (y0 + y) * CELL, (z0 + z) * CELL, side * quarter, 0, 0.9]);
+      }
+      for (let x = 0; x < w; x++) for (let z = 0; z < d; z++) for (const side of [-1, 1]) out.push([(x0 + x) * CELL, (cy + side * h / 2) * CELL, (z0 + z) * CELL, 0, quarter, side < 0 ? 1.15 : 0.6]);
+    };
+    box(0, -6, 13, 9, 7, (x, y) => {
+      if (x < 2 || x > 10 || y < 2 || y > 6) return 1;
+      if (y < 5 && y > 2 && (x === 3 || x === 4 || x === 8 || x === 9)) return 1.6;
+      return y === 6 && x > 4 && x < 8 ? 1.4 : 0.22;
+    });
+    box(0, 4, 9, 7, 5, (x, y) => (y > 1 && y < 5 && x > 1 && x < 7 ? ((x + y) % 2 ? 1.4 : 0.35) : 0.95));
+    for (const side of [-1, 1]) {
+      box(side * 6.5, 4, 2, 6, 3, () => 0.8);
+      box(side * 2.5, 9.5, 3, 3, 4, () => 0.8);
+    }
+    for (let i = 0; i < 3; i++) out.push(cell(0, -11.5 - i, i === 2 ? 1.6 : 0.8));
+    return out;
+  }
+
+  const shapes = { robot: robotShape, interface: interfaceShape, api: apiShape, database: databaseShape, model: modelShape, hello: () => textShape("HELLO", 46) };
 
   /* ---------- Colour ramp, dark green to bright lime ---------- */
   const ramp = Array.from({ length: 24 }, (_, i) => {
@@ -93,10 +118,9 @@
   const random = (a, b) => a + Math.random() * (b - a);
 
   class Swarm {
-    constructor(canvas, place) {
+    constructor(canvas, place, count = innerWidth < 768 ? 560 : 860) {
       this.canvas = canvas; this.pen = canvas.getContext("2d"); this.place = place;
       this.pointer = { x: -9999, y: -9999 }; this.yaw = 0; this.pitch = 0; this.time = 0; this.visible = false;
-      const count = innerWidth < 768 ? 560 : 860;
       this.tiles = Array.from({ length: count }, () => ({
         x: random(-3.2, -0.6), y: random(-1.4, 1.4), z: random(-1, 1), vx: 0, vy: 0, vz: 0,
         tx: 0, ty: 0, tz: 0, yaw: 0, pitch: 0, light: 1, size: 1, wait: 0,
@@ -264,6 +288,10 @@
     line.replaceChildren(...[...text].map((letter) => {
       const el = document.createElement("i");
       el.textContent = letter;
+      if (letter === "o" && line === heading.lastElementChild) {
+        el.className = "bot";
+        el.innerHTML = '<svg viewBox="0 0 60 74"><path d="M30 14V5"/><circle cx="30" cy="5" r="5"/><rect x="2" y="14" width="56" height="58" rx="13"/><g><rect x="15" y="32" width="10" height="17" rx="4"/><rect x="35" y="32" width="10" height="17" rx="4"/></g></svg>';
+      }
       glyphs.push({ el, width: 50, shown: 0 });
       return el;
     }));
@@ -272,6 +300,13 @@
     if (!hero.visible) return;
     const boxes = hero.pointer.x > -999 ? glyphs.map(({ el }) => el.getBoundingClientRect()) : null;
     const origin = boxes && hero.canvas.getBoundingClientRect();
+    const bot = heading.querySelector(".bot");
+    if (bot) {
+      const face = boxes && bot.getBoundingClientRect();
+      const look = (from, to) => Math.max(-6, Math.min(6, (to - from) / 40)).toFixed(1);
+      bot.style.setProperty("--look-x", face ? look(face.left + face.width / 2 - origin.left, hero.pointer.x) : 0);
+      bot.style.setProperty("--look-y", face ? look(face.top + face.height / 2 - origin.top, hero.pointer.y) : 0);
+    }
     glyphs.forEach((glyph, i) => {
       let aim = 85;
       if (boxes) {
@@ -284,6 +319,12 @@
       if (width !== glyph.shown) { glyph.shown = width; glyph.el.style.fontStretch = `${width}%`; }
     });
   }
+
+  /* ---------- Robot beside the statement ---------- */
+  const robot = new Swarm(document.getElementById("robot-swarm"), (w, h) => w < 768
+    ? { cx: w / 2, cy: 215, scale: 150 }
+    : { cx: w * 0.8, cy: h * 0.45, scale: Math.min(w * 0.17, h * 0.33) }, 1050);
+  robot.form("robot");
 
   /* ---------- Contact: the tiles say hello when you arrive ---------- */
   const hello = new Swarm(document.getElementById("hello-swarm"), (w, h) => ({ cx: w / 2, cy: h * 0.3, scale: Math.min(w * 0.27, h * 0.36) }));

@@ -46,6 +46,14 @@ h2 { font-weight: 800; font-stretch: 105%; font-size: clamp(2rem, 4.6vw, 4rem); 
 .layers button:hover { border-color: var(--lime); }
 .layers button[aria-pressed=true] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
 
+/* The robot standing in for the "o" */
+h1 .bot { width: .53em; margin-inline: .03em; }
+.bot svg { display: block; width: 100%; fill: var(--lime); overflow: visible; }
+.bot path { stroke: var(--lime); stroke-width: 5; }
+.bot g { fill: var(--ink); transform: translate(calc(var(--look-x, 0) * 1px), calc(var(--look-y, 0) * 1px)); }
+.bot g rect { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+
 /* Full-width colour bands */
 .band { position: relative; background: var(--bg); color: var(--text); padding-block: clamp(4rem, 9vw, 8rem); overflow: clip; }
 .lime { --bg: var(--lime); --text: var(--ink); --muted: #143510; --panel: #060d08; --accent: var(--ink); }
@@ -53,6 +61,18 @@ h2 { font-weight: 800; font-stretch: 105%; font-size: clamp(2rem, 4.6vw, 4rem); 
 .paper { --bg: var(--paper); --text: var(--ink); --muted: #45564a; --panel: #fff; --line: #7b8f80; --accent: #176b1b; --good: #176b1b; --mid: #7a5b00; --bad: #b52e12; color-scheme: light; }
 .forest { --bg: #0d4420; --panel: #072a13; --line: #6f9a7c; --muted: #bcd6c2; }
 .night { --panel: #101d14; }
+
+/* Statement: coloured blocks slide off each line */
+.statement { min-height: min(92svh, 56rem); display: flex; align-items: center; }
+.statement .wrap { position: relative; }
+.statement h2 { font-size: clamp(2.1rem, 5.6vw, 5.4rem); }
+.statement h2 span { position: relative; display: block; width: fit-content; padding-block: .06em; }
+.statement h2 span::after { content: ""; position: absolute; inset: 0 -.1em; background: var(--lime); transform: scaleX(0); transform-origin: right; }
+.statement h2 span:nth-child(2)::after { background: var(--mid); }
+.statement h2 span:nth-child(3)::after { background: var(--bad); }
+.facts { list-style: none; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 1.5rem 2.5rem; max-width: 46rem; margin: clamp(2rem, 5vw, 4rem) 0 0; padding: 0; }
+.facts li { max-width: 11rem; line-height: 1.4; color: var(--muted); }
+.facts b { display: block; margin-bottom: .4rem; font: 800 2.4rem/1 var(--display); color: var(--text); }
 
 .project { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
 .about p { margin: 1rem 0 0; }
@@ -98,6 +118,15 @@ output { display: block; margin-top: 1.3rem; min-height: 5.2rem; }
 .more a { font-weight: 600; }
 h3 { font: 800 1.45rem/1.15 var(--display); margin: 0; text-wrap: balance; }
 
+/* Certificates */
+.certs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; }
+.certs li { display: flex; flex-direction: column; min-height: 13rem; padding: 1.5rem; border-radius: 8px; background: var(--ink); color: var(--paper); transition: transform .25s, box-shadow .25s; }
+.certs li:nth-child(3n + 2) { background: #0d4420; }
+.certs li:nth-child(4n + 3) { background: var(--lime); color: var(--ink); }
+.certs li:hover { transform: rotate(-1.5deg) translateY(-6px); box-shadow: 0 14px 0 #0d442030; }
+.certs h3 { margin-top: auto; padding-top: 1.5rem; }
+.certs p { margin: .5rem 0 0; }
+
 /* Game */
 .game { --bg: #0a170e; }
 .game-head { display: grid; grid-template-columns: 1fr auto; gap: .8rem 1.5rem; align-items: center; }
@@ -136,6 +165,12 @@ dd { margin: 0; font-size: 1.2rem; font-weight: 500; }
   @media (prefers-reduced-motion: no-preference) {
     .demo { animation: swing linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     .band .about h2, #skills h2 { animation: widen linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .statement h2 span::after { animation: wipe linear both; animation-timeline: view(); animation-range: entry 40% cover 24%; }
+    .statement h2 span:nth-child(2)::after { animation-range: entry 70% cover 28%; }
+    .statement h2 span:nth-child(3)::after { animation-range: entry 100% cover 32%; }
+    @keyframes wipe { from { transform: none; } }
+    .certs li { animation: deal linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes deal { from { translate: 0 6rem; rotate: 7deg; } }
     @keyframes swing { from { transform: perspective(1100px) translateY(7rem) rotateX(-28deg) rotateZ(4deg) scale(.88); } }
     @keyframes widen { from { font-stretch: 50%; } }
   }
@@ -146,6 +181,10 @@ dd { margin: 0; font-size: 1.2rem; font-weight: 500; }
   .layer-buttons { grid-column: 1 / -1; }
 }
 @media (max-width: 48rem) {
+  .statement { padding-top: 26rem; min-height: 0; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .certs { grid-template-columns: minmax(0, 1fr); }
+  .certs li { min-height: 10rem; }
   .project, .more { grid-template-columns: minmax(0, 1fr); }
   .top nav a:not(.btn) { display: none; }
   .hero { padding-top: 21rem; background: radial-gradient(28rem 24rem at 50% 12rem, #143a1c, #060d0800); }

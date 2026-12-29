@@ -3,68 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahanti Kadam | AI and Full-Stack Developer</title>
-<meta name="description" content="Ahanti Kadam, final-year Computer Science student. Projects in applied AI, security and full-stack web development.">
-<meta property="og:title" content="Ahanti Kadam | AI and Full-Stack Developer">
-<meta property="og:description" content="Projects in applied AI, security and full-stack web development.">
+<title>Ahanti Kadam | Software and AI Developer</title>
+<meta name="description" content="Ahanti Kadam, final-year Computer Science student looking for a software development, generative AI or AI/ML internship. LLM, computer vision and full-stack projects with live demos.">
+<meta property="og:title" content="Ahanti Kadam | Software and AI Developer">
+<meta property="og:description" content="LLM, computer vision and full-stack projects with live demos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ahanti05.github.io/Portfolio/">
 <link rel="canonical" href="https://ahanti05.github.io/Portfolio/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23101b2b'/><text x='16' y='22' font-family='sans-serif' font-size='17' font-weight='700' text-anchor='middle' fill='white'>A</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2361f23c'/><text x='16' y='22' font-family='sans-serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23060d08'>A</text></svg>">
+<meta name="theme-color" content="#060d08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400..700&display=swap">
 <link rel="stylesheet" href="site.css">
+<script src="swarm.js" defer></script>
 <script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
-<header class="wrap top">
+<header class="top">
   <a class="name" href="#top">Ahanti Kadam</a>
   <nav aria-label="Main">
     <a href="#work">Projects</a>
+    <a href="#game">Game</a>
     <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
+    <a class="btn" href="#contact">Contact</a>
   </nav>
 </header>
 
 <main id="top">
-  <section class="wrap hero">
-    <h1>I build AI projects and measure how well they work.</h1>
-    <div class="intro">
-      <p>I'm a final-year Computer Science student in Sangli, India, graduating in June 2027. I'm looking for a software or AI internship.</p>
+  <section class="hero">
+    <canvas class="swarm" id="stack-swarm" aria-hidden="true"></canvas>
+    <div class="wrap hero-copy">
+      <h1 aria-label="Software and AI developer"><span aria-hidden="true">Software + AI</span><span aria-hidden="true">developer</span></h1>
+      <p class="lead">I'm Ahanti Kadam, a final-year Computer Science student in India. I build web apps and the AI inside them. I'm looking for an internship in software development, generative AI or AI/ML, and I can start now.</p>
       <p class="links"><a class="btn" href="https://www.linkedin.com/in/ahanti-kadam-834b892b0">Message me on LinkedIn</a> <a href="https://github.com/Ahanti05">GitHub</a></p>
     </div>
-  </section>
-
-  <section class="wrap game" aria-labelledby="game-title" hidden>
-    <div class="game-head">
-      <h2 id="game-title">Can you protect the database?</h2>
-      <p id="status" role="status">Pick a server to patch. Then the attacker moves.</p>
-      <button type="button" id="reset">Start again</button>
-    </div>
-    <div id="board"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
-  </section>
-
-  <section class="wrap" id="work">
-    <h2>Projects</h2>
-
-    <article class="project">
-      <div class="about">
-        <h3>VulnPrio AI</h3>
-        <p>Tells a security team which vulnerability to fix first. It combines an exploit-prediction model with a graph of how an attacker could move through the network.</p>
-        <p class="stack">Python, scikit-learn, NetworkX, FastAPI, Streamlit</p>
-        <p class="links"><a href="https://vulnprio-dashboard.onrender.com">Try VulnPrio AI</a> <a href="https://github.com/Ahanti05/vulnprio-ai">VulnPrio AI code</a></p>
-        <p class="note">Free server: the first load can take a minute.</p>
+    <div class="wrap layers" hidden>
+      <div class="layer-buttons" role="group" aria-label="Layers of the stack">
+        <button type="button" data-shape="interface" data-text="React and Tailwind CSS, as in Resume Matcher and FindIt.">Interface</button>
+        <button type="button" data-shape="api" data-text="FastAPI and Express, the services behind my apps.">API</button>
+        <button type="button" data-shape="database" data-text="MongoDB, SQL and FAISS vector search.">Data</button>
+        <button type="button" data-shape="model" data-text="Gemini, Sentence Transformers, YOLOv8, CLIP and scikit-learn.">AI model</button>
       </div>
-      <figure class="demo">
-        <figcaption>Of the 100 bugs ranked most dangerous, how many were really exploited?</figcaption>
-        <div class="dots" data-hits="18"><b>18</b> <span>with my model</span></div>
-        <div class="dots" data-hits="4"><b>4</b> <span>with CVSS scores alone</span></div>
-        <p class="note">Tested on 18,544 unseen CVEs from 2021. ROC-AUC 0.841, against 0.719 for CVSS.</p>
-      </figure>
-    </article>
+      <p id="layer-text"></p>
+      <button type="button" id="motion">Pause motion</button>
+    </div>
+  </section>
 
-    <article class="project">
+  <section id="work" aria-label="Projects">
+
+    <article class="band lime"><div class="wrap project">
       <div class="about">
-        <h3>Resume Matcher</h3>
+        <h2>TalentAI</h2>
+        <p>Finds the right candidate by meaning, not just keywords. An LLM reads the job description, vector search finds matching people, and every recommendation comes with a written reason.</p>
+        <p class="stack">LLM APIs, FAISS, Sentence Transformers, FastAPI, React</p>
+        <p class="note">Built with a teammate for the India Runs Data &amp; AI Challenge 2026.</p>
+      </div>
+      <form class="demo" id="talent">
+        <fieldset><legend>Pick a job. Watch the ranking change.</legend>
+          <div class="chips">
+            <label><input type="radio" name="job" value="0" checked> Add a chatbot to our app</label><label><input type="radio" name="job" value="1"> Spot faults in photos</label><label><input type="radio" name="job" value="2"> Build our web dashboard</label>
+          </div>
+        </fieldset>
+        <ol class="ranking"></ol>
+        <p class="note">Made-up candidates, to show the idea. The real system re-ranks on five signals.</p>
+      </form>
+    </div></article>
+
+    <article class="band paper"><div class="wrap project">
+      <div class="about">
+        <h2>Resume Matcher</h2>
         <p>Compares a PDF resume with a job description and shows exactly how the score was calculated. It reminds you to add only the skills you really have.</p>
         <p class="stack">React, FastAPI, sentence-transformers</p>
         <p class="links"><a href="https://resume-matcher-beta-six.vercel.app">Try Resume Matcher</a> <a href="https://github.com/Ahanti05/resume-matcher">Resume Matcher code</a></p>
@@ -79,11 +88,27 @@
         <output></output>
         <p class="note">Keywords are 60% of the real score. The other 40% compares meaning.</p>
       </form>
-    </article>
+    </div></article>
 
-    <article class="project">
+    <article class="band forest"><div class="wrap project">
       <div class="about">
-        <h3>FindIt</h3>
+        <h2>VulnPrio AI</h2>
+        <p>Tells a security team which vulnerability to fix first. It combines an exploit-prediction model with a graph of how an attacker could move through the network.</p>
+        <p class="stack">Python, scikit-learn, NetworkX, FastAPI, Streamlit</p>
+        <p class="links"><a href="https://vulnprio-dashboard.onrender.com">Try VulnPrio AI</a> <a href="https://github.com/Ahanti05/vulnprio-ai">VulnPrio AI code</a></p>
+        <p class="note">Free server: the first load can take a minute.</p>
+      </div>
+      <figure class="demo">
+        <figcaption>Of the 100 bugs ranked most dangerous, how many were really exploited?</figcaption>
+        <div class="dots" data-hits="18"><b>18</b> <span>with my model</span></div>
+        <div class="dots" data-hits="4"><b>4</b> <span>with CVSS scores alone</span></div>
+        <p class="note">Tested on 18,544 unseen CVEs from 2021. ROC-AUC 0.841, against 0.719 for CVSS.</p>
+      </figure>
+    </div></article>
+
+    <article class="band night"><div class="wrap project">
+      <div class="about">
+        <h2>FindIt</h2>
         <p>A campus lost-and-found platform, built in a team of three. It matches photos of lost and found items, lets both people chat privately, and confirms each handover with a one-time code.</p>
         <p class="stack">React, Node.js, MongoDB, YOLOv8, CLIP</p>
         <p class="links"><a href="https://github.com/Ahanti05/FindIt">FindIt code</a></p>
@@ -98,11 +123,11 @@
         <output></output>
         <p class="note">A simplified version of FindIt's real matching formula.</p>
       </form>
-    </article>
+    </div></article>
 
-    <article class="project">
+    <article class="band paper"><div class="wrap project">
       <div class="about">
-        <h3>Crowd Danger Prediction</h3>
+        <h2>Crowd Danger Prediction</h2>
         <p>Counts and tracks people in drone video, draws a density heatmap, and raises an alert when a crowd becomes dangerous.</p>
         <p class="stack">Python, YOLOv8, OpenCV, DeepSORT</p>
         <p class="links"><a href="https://github.com/Ahanti05/Crowd-Danger-Prediction-System">Crowd Danger Prediction code and demo video</a></p>
@@ -113,22 +138,65 @@
         <output></output>
         <p class="note">An illustration of the idea, not the project's own output.</p>
       </form>
-    </article>
+    </div></article>
   </section>
 
-  <section class="wrap" id="skills">
-    <h2>Skills</h2>
-    <dl>
-      <dt>Languages</dt><dd>Python, JavaScript, Java</dd>
-      <dt>AI and data</dt><dd>scikit-learn, YOLOv8, CLIP, OpenCV, pandas</dd>
-      <dt>Web</dt><dd>React, Node.js, Express, FastAPI, Tailwind CSS</dd>
-      <dt>Data and delivery</dt><dd>MongoDB, SQLite, Docker, Git, automated tests</dd>
-    </dl>
+  <section class="band game" id="game" aria-labelledby="game-title" hidden>
+    <div class="wrap">
+    <div class="game-head">
+      <h2 id="game-title">Can you protect the database?</h2>
+      <p id="status" role="status">Pick a server to patch. Then the attacker moves.</p>
+      <button type="button" id="reset">Start again</button>
+    </div>
+    <div id="board"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+    </div>
   </section>
 
-  <section class="wrap" id="contact">
-    <h2>Contact</h2>
-    <p>The quickest way to reach me is a message on <a href="https://www.linkedin.com/in/ahanti-kadam-834b892b0">LinkedIn</a>.</p>
+  <section class="band forest" id="more">
+    <div class="wrap">
+      <h2>More experience and projects</h2>
+      <div class="more">
+        <article>
+          <h3>Machine Learning Intern, CodeAlpha</h3>
+          <p>Built three projects in 2026: heart disease risk, credit scoring and handwritten digit recognition.</p>
+          <p class="stack">scikit-learn, Keras, Streamlit</p>
+          <p><a href="https://github.com/Ahanti05/codealpha_tasks_">Internship code</a></p>
+        </article>
+        <article>
+          <h3>StudyBuddy AI</h3>
+          <p>A Gemini-powered app that turns a topic into notes, a quiz or an explanation, with rate limits and automated tests.</p>
+          <p class="stack">Google Gemini API, Node.js, Express</p>
+          <p><a href="https://github.com/Ahanti05/studybuddy-ai">StudyBuddy AI code</a></p>
+        </article>
+        <article>
+          <h3>GST Recon</h3>
+          <p>A finance app that matches purchase and GST records and flags mismatched invoices. Built in a team of three.</p>
+          <p class="stack">MongoDB, Express, React, Node.js</p>
+          <p><a href="https://github.com/TanishaBorgave/vit">GST Recon code</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band lime" id="skills">
+    <div class="wrap">
+      <h2>What I work with</h2>
+      <dl>
+        <div><dt>Generative AI</dt><dd>LLM APIs (Google Gemini), embeddings, FAISS, semantic search, prompt writing</dd></div>
+        <div><dt>ML and vision</dt><dd>scikit-learn, Keras, YOLOv8, CLIP, OpenCV, model evaluation</dd></div>
+        <div><dt>Software</dt><dd>React, FastAPI, Node.js, Express, REST APIs, PostgreSQL, MongoDB</dd></div>
+        <div><dt>Delivery</dt><dd>Automated tests, Git, GitHub Actions, Docker, Render, Vercel</dd></div>
+        <div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, SQL, C, C++</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <canvas class="swarm" id="hello-swarm" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2>Hiring a software or AI intern?</h2>
+      <p class="links"><a class="btn" href="https://www.linkedin.com/in/ahanti-kadam-834b892b0">Message me on LinkedIn</a> <a href="https://github.com/Ahanti05">See my code on GitHub</a></p>
+    </div>
   </section>
 </main>
 </body>

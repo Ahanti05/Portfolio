@@ -126,6 +126,34 @@ function live(id, update) {
   update(form);
 }
 
+/* TalentAI: the same three people, re-ordered for each job. */
+const talent = [
+  { name: "Candidate A", fits: [94, 41, 38], why: ["Built a support assistant on an LLM API.", "Knows AI, but not images.", "Mostly works on the server side."] },
+  { name: "Candidate B", fits: [37, 92, 29], why: ["Knows AI, but not language models.", "Trained a camera system to find cracks.", "No web projects."] },
+  { name: "Candidate C", fits: [58, 24, 95], why: ["Has built chat screens, not the AI behind them.", "No image projects.", "Made live charts in React."] },
+];
+const ranking = $(".ranking");
+const cards = talent.map(({ name }) => {
+  const card = document.createElement("li"), title = document.createElement("strong"), score = document.createElement("b"), why = document.createElement("span");
+  title.textContent = name;
+  card.append(title, score, why);
+  return { card, score, why };
+});
+live("talent", (form) => {
+  const job = Number($(":checked", form).value);
+  const before = cards.map(({ card }) => card.isConnected ? card.getBoundingClientRect().top : null);
+  talent.forEach((person, i) => {
+    cards[i].score.textContent = person.fits[job];
+    cards[i].why.textContent = person.why[job];
+    cards[i].card.style.setProperty("--fit", `${person.fits[job]}%`);
+  });
+  ranking.append(...talent.map((_, i) => i).sort((a, b) => talent[b].fits[job] - talent[a].fits[job]).map((i) => cards[i].card));
+  if (!calm.matches) cards.forEach(({ card }, i) => {
+    const moved = before[i] === null ? 0 : before[i] - card.getBoundingClientRect().top;
+    if (moved) card.animate([{ transform: `translateY(${moved}px)` }, { transform: "none" }], { duration: 550, easing: "cubic-bezier(.2,.8,.2,1)" });
+  });
+});
+
 live("resume", (form) => {
   const boxes = [...form.querySelectorAll("input")];
   const missing = boxes.filter((box) => !box.checked).map((box) => box.parentElement.textContent.trim());
@@ -159,7 +187,7 @@ function step() {
   }
   for (const p of people) {
     const near = people.filter((q) => Math.hypot(p.x - q.x, p.y - q.y) < 38).length;
-    pen.fillStyle = near > 8 ? "#ff7a6b" : near > 4 ? "#ffd166" : "#4fd1a5";
+    pen.fillStyle = near > 8 ? "#ff6b4a" : near > 4 ? "#ffe14a" : "#61f23c";
     pen.beginPath();
     pen.arc(p.x, p.y, 5, 0, Math.PI * 2);
     pen.fill();

@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="site.css">
 <script src="swarm.js" defer></script>
 <script src="site.js" defer></script>
+<script src="city.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -41,7 +42,7 @@
     </div>
     <div class="wrap layers" hidden>
       <div class="layer-buttons" role="group" aria-label="Layers of the stack">
-        <button type="button" data-shape="interface" data-text="React and Tailwind CSS, as in Resume Matcher and FindIt.">Interface</button>
+        <button type="button" data-shape="interface" data-text="React, Three.js and Tailwind CSS, as in RepoCity and FindIt.">Interface</button>
         <button type="button" data-shape="api" data-text="FastAPI and Express, the services behind my apps.">API</button>
         <button type="button" data-shape="database" data-text="MongoDB, SQL and FAISS vector search.">Data</button>
         <button type="button" data-shape="model" data-text="Gemini, Sentence Transformers, YOLOv8, CLIP and scikit-learn.">AI model</button>
@@ -56,8 +57,8 @@
     <div class="wrap">
       <h2><span>I build the app.</span> <span>I train the model.</span> <span>Then I test both.</span></h2>
       <ul class="facts">
-        <li><b>7</b> software and AI projects on this page</li>
-        <li><b>2</b> of them live, ready to try</li>
+        <li><b>8</b> software and AI projects on this page</li>
+        <li><b>3</b> of them live, ready to try</li>
         <li><b>3</b> machine learning projects as an intern</li>
         <li><b>18,544</b> unseen records used to test one model</li>
       </ul>
@@ -65,6 +66,24 @@
   </section>
 
   <section id="work" aria-label="Projects">
+
+    <article class="band forest"><div class="wrap project">
+      <div class="about">
+        <h2>RepoCity</h2>
+        <p>Turns any public GitHub repo into a 3D city at night. Every file is a building, the history plays like a film, and you can fly a drone between your own files.</p>
+        <p class="stack">React, Three.js, Node.js, Express, MongoDB</p>
+        <p class="links"><a class="btn" href="https://repocity-m0bj.onrender.com">Try RepoCity</a> <a href="https://github.com/Ahanti05/repocity">RepoCity code</a></p>
+        <p class="note">Free server: the first load can take a minute. In a hurry? <a href="https://ahanti05.github.io/repocity/">Open the quick demo</a>.</p>
+      </div>
+      <form class="demo" id="repocity">
+        <fieldset><legend>Watch the express framework grow.</legend>
+          <canvas width="560" height="400" role="img" aria-label="A small city. Each building is a file. Taller means a bigger file, and brighter means it changes more often."></canvas>
+          <label class="range">Move through time <input type="range" min="0" max="11" value="11"></label>
+        </fieldset>
+        <div class="city-row"><output></output><button type="button">Play the history</button></div>
+        <p class="note">Real data: the 49 files that changed most. Brighter means it changes more often.</p>
+      </form>
+    </div></article>
 
     <article class="band lime"><div class="wrap project">
       <div class="about">
@@ -211,7 +230,7 @@
       <dl>
         <div><dt>Generative AI</dt><dd>LLM APIs (Google Gemini), embeddings, FAISS, semantic search, prompt writing</dd></div>
         <div><dt>ML and vision</dt><dd>scikit-learn, Keras, YOLOv8, CLIP, OpenCV, model evaluation</dd></div>
-        <div><dt>Software</dt><dd>React, FastAPI, Node.js, Express, REST APIs, PostgreSQL, MongoDB</dd></div>
+        <div><dt>Software</dt><dd>React, Three.js, FastAPI, Node.js, Express, REST APIs, PostgreSQL, MongoDB</dd></div>
         <div><dt>Delivery</dt><dd>Automated tests, Git, GitHub Actions, Docker, Render, Vercel</dd></div>
         <div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, SQL, C, C++</dd></div>
       </dl>
@@ -222,7 +241,8 @@
     <canvas class="swarm" id="hello-swarm" aria-hidden="true"></canvas>
     <div class="wrap">
       <h2>Hiring a software or AI intern?</h2>
-      <p class="links"><a class="btn" href="https://www.linkedin.com/in/ahanti-kadam-834b892b0">Message me on LinkedIn</a> <a href="https://github.com/Ahanti05">See my code on GitHub</a></p>
+      <p class="links"><a class="btn" href="mailto:ahanti2005@gmail.com?subject=Internship%20opportunity">Email me</a> <a href="https://www.linkedin.com/in/ahanti-kadam-834b892b0">Message me on LinkedIn</a> <a href="https://github.com/Ahanti05">See my code on GitHub</a></p>
+      <p class="address">ahanti2005@gmail.com</p>
     </div>
   </section>
 </main>

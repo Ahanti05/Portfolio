@@ -19,6 +19,7 @@
 <script src="swarm.js" defer></script>
 <script src="site.js" defer></script>
 <script src="city.js" defer></script>
+<script src="minigit.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -57,8 +58,8 @@
     <div class="wrap">
       <h2><span>I build the app.</span> <span>I train the model.</span> <span>Then I test both.</span></h2>
       <ul class="facts">
-        <li><b>8</b> software and AI projects on this page</li>
-        <li><b>3</b> of them live, ready to try</li>
+        <li><b>9</b> software and AI projects on this page</li>
+        <li><b>4</b> of them live, ready to try</li>
         <li><b>3</b> machine learning projects as an intern</li>
         <li><b>18,544</b> unseen records used to test one model</li>
       </ul>
@@ -82,6 +83,24 @@
         </fieldset>
         <div class="city-row"><output></output><button type="button">Play the history</button></div>
         <p class="note">Real data: the 49 files that changed most. Brighter means it changes more often.</p>
+      </form>
+    </div></article>
+
+    <article class="band paper"><div class="wrap project">
+      <div class="about">
+        <h2>MiniGit</h2>
+        <p>A version control system written from scratch, with no Git inside. It has branches, three-way merges and conflict handling, checks its own data for damage, and stops before it would lose unsaved work.</p>
+        <p class="stack">Python, data structures, graph algorithms, Pytest</p>
+        <p class="links"><a class="btn" href="https://ahanti05.github.io/minigit/">Try MiniGit</a> <a href="https://github.com/Ahanti05/minigit">MiniGit code</a></p>
+        <p class="note">191 automated tests, run on Windows, Linux and macOS.</p>
+      </div>
+      <form class="demo" id="minigit">
+        <fieldset><legend>Make a branch, commit on both sides, then merge.</legend>
+          <svg viewBox="0 0 520 190" role="img" aria-label="Two coloured lines. Each dot is a commit."></svg>
+          <div class="chips"><button type="button" value="commit">Commit</button><button type="button" value="branch">New branch</button><button type="button" value="merge">Merge</button><button type="button" value="reset">Start again</button></div>
+        </fieldset>
+        <output></output>
+        <p class="note">A small model of the idea. The link opens a page that runs the real code.</p>
       </form>
     </div></article>
 

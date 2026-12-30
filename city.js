@@ -56,7 +56,7 @@ const cityFiles = [
 
 (() => {
   const form = document.getElementById("repocity"), view = form.querySelector("canvas"), slider = form.querySelector("[type=range]"), play = form.querySelector("button");
-  const ctx = view.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)");
+  const ctx = view.getContext("2d"), SHARP = 3, still = matchMedia("(prefers-reduced-motion: reduce)");
   const side = 7, last = cityDates.length - 1;
   // The biggest files stand at the back, so they do not hide the small ones.
   const order = cityFiles.map((_, i) => i).sort((a, b) => cityFiles[b][0][last] - cityFiles[a][0][last]);
@@ -77,7 +77,8 @@ const cityFiles = [
   function draw() {
     frame = 0;
     let moving = false;
-    const w = view.width, h = view.height, tw = 36, th = 18, ox = w / 2, oy = h - side * th * 2 - 14;
+    const w = view.width / SHARP, h = view.height / SHARP, tw = 36, th = 18, ox = w / 2, oy = h - side * th * 2 - 14;
+    ctx.setTransform(SHARP, 0, 0, SHARP, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const at = (x, y) => [ox + (x - y) * tw, oy + (x + y) * th];
     shape([at(-.25, -.25), at(side + .1, -.25), at(side + .1, side + .1), at(-.25, side + .1)], "#0b3a1b");

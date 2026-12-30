@@ -67,8 +67,17 @@
   </section>
 
   <section id="work" aria-label="Projects">
+    <nav class="jump" aria-label="Jump to a project">
+      <a href="#project-repocity"><b>RepoCity</b> Code as a 3D city</a>
+      <a href="#project-minigit"><b>MiniGit</b> Version control from scratch</a>
+      <a href="#project-talentai"><b>TalentAI</b> LLM and vector search</a>
+      <a href="#project-resume-matcher"><b>Resume Matcher</b> Semantic scoring</a>
+      <a href="#project-vulnprio-ai"><b>VulnPrio AI</b> Security and ML</a>
+      <a href="#project-findit"><b>FindIt</b> Image matching</a>
+      <a href="#project-crowd-danger-prediction"><b>Crowd Danger Prediction</b> Computer vision</a>
+    </nav>
 
-    <article class="band forest"><div class="wrap project">
+    <article class="band forest" id="project-repocity"><div class="wrap project">
       <div class="about">
         <h2>RepoCity</h2>
         <p>Turns any public GitHub repo into a 3D city at night. Every file is a building, the history plays like a film, and you can fly a drone between your own files.</p>
@@ -78,7 +87,7 @@
       </div>
       <form class="demo" id="repocity">
         <fieldset><legend>Watch the express framework grow.</legend>
-          <canvas width="560" height="400" role="img" aria-label="A small city. Each building is a file. Taller means a bigger file, and brighter means it changes more often."></canvas>
+          <canvas width="1680" height="1200" role="img" aria-label="A small city. Each building is a file. Taller means a bigger file, and brighter means it changes more often."></canvas>
           <label class="range">Move through time <input type="range" min="0" max="11" value="11"></label>
         </fieldset>
         <div class="city-row"><output></output><button type="button">Play the history</button></div>
@@ -86,7 +95,7 @@
       </form>
     </div></article>
 
-    <article class="band paper"><div class="wrap project">
+    <article class="band paper" id="project-minigit"><div class="wrap project">
       <div class="about">
         <h2>MiniGit</h2>
         <p>A version control system written from scratch, with no Git inside. It has branches, three-way merges and conflict handling, checks its own data for damage, and stops before it would lose unsaved work.</p>
@@ -104,7 +113,7 @@
       </form>
     </div></article>
 
-    <article class="band lime"><div class="wrap project">
+    <article class="band lime" id="project-talentai"><div class="wrap project">
       <div class="about">
         <h2>TalentAI</h2>
         <p>Finds the right candidate by meaning, not just keywords. An LLM reads the job description, vector search finds matching people, and every recommendation comes with a written reason.</p>
@@ -122,7 +131,7 @@
       </form>
     </div></article>
 
-    <article class="band paper"><div class="wrap project">
+    <article class="band paper" id="project-resume-matcher"><div class="wrap project">
       <div class="about">
         <h2>Resume Matcher</h2>
         <p>Compares a PDF resume with a job description and shows exactly how the score was calculated. It reminds you to add only the skills you really have.</p>
@@ -141,7 +150,7 @@
       </form>
     </div></article>
 
-    <article class="band forest"><div class="wrap project">
+    <article class="band forest" id="project-vulnprio-ai"><div class="wrap project">
       <div class="about">
         <h2>VulnPrio AI</h2>
         <p>Tells a security team which vulnerability to fix first. It combines an exploit-prediction model with a graph of how an attacker could move through the network.</p>
@@ -157,7 +166,7 @@
       </figure>
     </div></article>
 
-    <article class="band night"><div class="wrap project">
+    <article class="band night" id="project-findit"><div class="wrap project">
       <div class="about">
         <h2>FindIt</h2>
         <p>A campus lost-and-found platform, built in a team of three. It matches photos of lost and found items, lets both people chat privately, and confirms each handover with a one-time code.</p>
@@ -176,7 +185,7 @@
       </form>
     </div></article>
 
-    <article class="band paper"><div class="wrap project">
+    <article class="band paper" id="project-crowd-danger-prediction"><div class="wrap project">
       <div class="about">
         <h2>Crowd Danger Prediction</h2>
         <p>Counts and tracks people in drone video, draws a density heatmap, and raises an alert when a crowd becomes dangerous.</p>
@@ -184,7 +193,7 @@
         <p class="links"><a href="https://github.com/Ahanti05/Crowd-Danger-Prediction-System">Crowd Danger Prediction code and demo video</a></p>
       </div>
       <form class="demo" id="crowd">
-        <canvas width="560" height="260" role="img" aria-label="Moving dots that turn red where the crowd is dense"></canvas>
+        <canvas width="1680" height="780" role="img" aria-label="Moving dots that turn red where the crowd is dense"></canvas>
         <label class="range">People in view <input type="range" min="10" max="160" value="60"></label>
         <output></output>
         <p class="note">An illustration of the idea, not the project's own output.</p>

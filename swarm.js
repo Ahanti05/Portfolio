@@ -137,7 +137,7 @@
     }
 
     resize() {
-      const { clientWidth: w, clientHeight: h } = this.canvas, ratio = Math.min(devicePixelRatio || 1, 2);
+      const { clientWidth: w, clientHeight: h } = this.canvas, ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4.5e6 / (w * h || 1))); // keeps very large windows fast
       if (!w || !h) return;
       this.canvas.width = w * ratio; this.canvas.height = h * ratio;
       this.pen.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -251,7 +251,7 @@
   /* ---------- Hero ---------- */
   const hero = new Swarm(document.getElementById("stack-swarm"), (w, h) => w < 768
     ? { cx: w / 2, cy: 205, scale: Math.min(w * 0.31, 135) }
-    : { cx: w * 0.75, cy: h * 0.42, scale: Math.min(w * 0.158, h * 0.27) });
+    : { cx: w * 0.755, cy: h * 0.46, scale: Math.min(w * 0.165, h * 0.31) });
   const layers = document.querySelector(".layers"), layerText = document.getElementById("layer-text");
   const buttons = [...layers.querySelectorAll("[data-shape]")];
   let current = 0, chosen = false;
@@ -323,7 +323,7 @@
   /* ---------- Robot beside the statement ---------- */
   const robot = new Swarm(document.getElementById("robot-swarm"), (w, h) => w < 768
     ? { cx: w / 2, cy: 215, scale: 150 }
-    : { cx: w * 0.8, cy: h * 0.45, scale: Math.min(w * 0.17, h * 0.33) }, 1050);
+    : { cx: w * 0.79, cy: h * 0.52, scale: Math.min(w * 0.18, h * 0.36) }, 1050);
   robot.form("robot");
 
   /* ---------- Contact: the tiles say hello when you arrive ---------- */

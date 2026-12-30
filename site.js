@@ -173,17 +173,18 @@ live("findit", (form) => {
 });
 
 /* Crowd: dots change colour with the number of close neighbours. */
-const canvas = $("#crowd canvas"), pen = canvas.getContext("2d");
+const canvas = $("#crowd canvas"), pen = canvas.getContext("2d"), field = { w: 560, h: 260 };
+pen.scale(3, 3); // drawn at three times the size, so it stays sharp on large screens
 let people = [], visible = false, frame;
 function step() {
-  pen.clearRect(0, 0, canvas.width, canvas.height);
+  pen.clearRect(0, 0, field.w, field.h);
   for (const p of people) {
     p.angle += (Math.random() - 0.5) * 0.3;
-    p.x += Math.cos(p.angle) * 0.7 + (canvas.width / 2 - p.x) * 0.0012;
-    p.y += Math.sin(p.angle) * 0.7 + (canvas.height / 2 - p.y) * 0.0012;
-    if (p.x < 8 || p.x > canvas.width - 8 || p.y < 8 || p.y > canvas.height - 8) p.angle += Math.PI;
-    p.x = Math.min(canvas.width - 8, Math.max(8, p.x));
-    p.y = Math.min(canvas.height - 8, Math.max(8, p.y));
+    p.x += Math.cos(p.angle) * 0.7 + (field.w / 2 - p.x) * 0.0012;
+    p.y += Math.sin(p.angle) * 0.7 + (field.h / 2 - p.y) * 0.0012;
+    if (p.x < 8 || p.x > field.w - 8 || p.y < 8 || p.y > field.h - 8) p.angle += Math.PI;
+    p.x = Math.min(field.w - 8, Math.max(8, p.x));
+    p.y = Math.min(field.h - 8, Math.max(8, p.y));
   }
   for (const p of people) {
     const near = people.filter((q) => Math.hypot(p.x - q.x, p.y - q.y) < 38).length;
@@ -199,7 +200,7 @@ function loop() {
 }
 live("crowd", (form) => {
   const count = Number($("[type=range]", form).value);
-  while (people.length < count) people.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, angle: Math.random() * 6.3 });
+  while (people.length < count) people.push({ x: Math.random() * field.w, y: Math.random() * field.h, angle: Math.random() * 6.3 });
   people.length = count;
   const [level, text] = count > 110 ? ["bad", "people. Alert: dangerous density."] : count > 65 ? ["mid", "people. Getting crowded."] : ["good", "people. Safe."];
   show(form, level, count, text);
@@ -210,3 +211,13 @@ new IntersectionObserver(([entry]) => {
   cancelAnimationFrame(frame);
   if (visible) loop();
 }).observe(canvas);
+
+/* Mark the section you are reading in the top menu. */
+const menu = [...document.querySelectorAll(".top nav a")];
+const reading = new IntersectionObserver((entries) => {
+  for (const { isIntersecting, target } of entries) {
+    const link = menu.find((a) => a.hash === `#${target.id}`);
+    if (isIntersecting) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current");
+  }
+}, { rootMargin: "-50% 0px -50% 0px" });
+for (const link of menu) reading.observe($(link.hash));

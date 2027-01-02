@@ -154,6 +154,18 @@ live("talent", (form) => {
   });
 });
 
+/* NoticeCheck: which numbers in a forwarded message are not in the notice? */
+const offer = "Join on 1 February 2027. The stipend is Rs 8,000 a month. Pay a training fee of Rs 5,000.";
+const figures = (text) => text.replace(/(\d),(?=\d)/g, "$1").match(/\d+/g);
+live("notice", (form) => {
+  const message = $(":checked", form).value;
+  const wrong = figures(message).filter((n) => !figures(offer).includes(n));
+  const missing = figures(offer).filter((n) => !figures(message).includes(n));
+  const notes = [wrong.length && `Not in the notice: ${wrong.join(", ")}`, missing.length && `Left out: ${missing.join(", ")}`].filter(Boolean);
+  show(form, wrong.length ? "bad" : missing.length ? "mid" : "good", wrong.length || missing.length ? "Check" : "OK",
+    notes.length ? `${notes.join(". ")}.` : "No number differs. That alone does not prove it is true.");
+});
+
 live("resume", (form) => {
   const boxes = [...form.querySelectorAll("input")];
   const missing = boxes.filter((box) => !box.checked).map((box) => box.parentElement.textContent.trim());

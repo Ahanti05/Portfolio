@@ -15,11 +15,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400..700&display=swap">
-<link rel="stylesheet" href="site.css?v=20261230">
-<script src="swarm.js?v=20261230" defer></script>
-<script src="site.js?v=20261230" defer></script>
-<script src="city.js?v=20261230" defer></script>
-<script src="minigit.js?v=20261230" defer></script>
+<link rel="stylesheet" href="site.css?v=20270102">
+<script src="swarm.js?v=20270102" defer></script>
+<script src="site.js?v=20270102" defer></script>
+<script src="city.js?v=20270102" defer></script>
+<script src="minigit.js?v=20270102" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -58,8 +58,8 @@
     <div class="wrap">
       <h2><span>I build the app.</span> <span>I train the model.</span> <span>Then I test both.</span></h2>
       <ul class="facts">
-        <li><b>9</b> software and AI projects on this page</li>
-        <li><b>4</b> of them live, ready to try</li>
+        <li><b>10</b> software and AI projects on this page</li>
+        <li><b>5</b> of them live, ready to try</li>
         <li><b>3</b> machine learning projects as an intern</li>
         <li><b>18,544</b> unseen records used to test one model</li>
       </ul>
@@ -70,6 +70,7 @@
     <nav class="jump" aria-label="Jump to a project">
       <a href="#project-repocity"><b>RepoCity</b> Code as a 3D city</a>
       <a href="#project-minigit"><b>MiniGit</b> Version control from scratch</a>
+      <a href="#project-noticecheck"><b>NoticeCheck</b> AI fact check</a>
       <a href="#project-talentai"><b>TalentAI</b> LLM and vector search</a>
       <a href="#project-resume-matcher"><b>Resume Matcher</b> Semantic scoring</a>
       <a href="#project-vulnprio-ai"><b>VulnPrio AI</b> Security and ML</a>
@@ -110,6 +111,27 @@
         </fieldset>
         <output></output>
         <p class="note">A small model of the idea. The link opens a page that runs the real code.</p>
+      </form>
+    </div></article>
+
+    <article class="band night" id="project-noticecheck"><div class="wrap project">
+      <div class="about">
+        <h2>NoticeCheck</h2>
+        <p>Pulls the dates, money and warning signs out of a long notice, then checks a summary or forwarded message against it for wrong numbers and unsupported claims. The AI model runs in your browser.</p>
+        <p class="stack">JavaScript, TinyLettuce model, Firebase, automated tests</p>
+        <p class="links"><a class="btn" href="https://ahanti05.github.io/notice-check/">Try NoticeCheck</a> <a href="https://github.com/Ahanti05/notice-check">NoticeCheck code</a></p>
+        <p class="note">Tested on 539 real AI sentences: catches 42% of wrong ones and wrongly flags 2% of true ones. A warning helper, not proof.</p>
+      </div>
+      <form class="demo" id="notice">
+        <fieldset><legend>The offer says: join on 1 February 2027, stipend Rs 8,000 a month, pay a training fee of Rs 5,000.</legend>
+          <div class="chips">
+            <label><input type="radio" name="forward" value="Join on 1 February 2027. The stipend is Rs 18,000 a month." checked> "Stipend is Rs 18,000"</label>
+            <label><input type="radio" name="forward" value="Join on 10 February 2027. The stipend is Rs 8,000 a month. The training fee is Rs 5,000."> "Join on 10 February"</label>
+            <label><input type="radio" name="forward" value="Join on 1 February 2027. The stipend is Rs 8,000 a month. Pay a training fee of Rs 5,000."> A faithful copy</label>
+          </div>
+        </fieldset>
+        <output></output>
+        <p class="note">This demo only compares numbers. The full app also runs the AI model.</p>
       </form>
     </div></article>
 
